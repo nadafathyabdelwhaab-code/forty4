@@ -177,7 +177,7 @@ var DATA = {
     { id: "v4", short: "Six Chapters", title: "Six Chapters", tag: "Reel 4 · Brands", fields: VIDEO_FIELDS },
     { id: "v5", short: "One Table", title: "One Table", tag: "Reel 5 · Vibes", fields: VIDEO_FIELDS },
     { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS },
-    { id: "v7", short: "The 44 Card", title: "The 44 Card", tag: "Reel 7 · 44 Card", fields: VIDEO_FIELDS },
+    { id: "v7", short: "Loyalty 44 Card", title: "Loyalty 44 Card", tag: "Reel 7 · Loyalty Card", fields: VIDEO_FIELDS },
     { id: "v8", short: "From Our Brands", title: "From Our Brands", tag: "Reel 8 · Shared from Brands", fields: VIDEO_FIELDS },
     { id: "v9", short: "On Set", title: "On Set", tag: "Reel 9 · Shoot BTS", fields: VIDEO_FIELDS },
     { id: "v10", short: "24 Hours at 44", title: "24 Hours at 44", tag: "Reel 10 · Cinematic", fields: VIDEO_FIELDS }
@@ -190,7 +190,7 @@ var DATA = {
     { id: "p5", short: "The Offers", title: "The Offers", tag: "Post 5 · Offers", fields: POST_FIELDS },
     { id: "p6", short: "Behind the Lens", title: "Behind the Lens", tag: "Post 6 · Behind the Scenes", fields: POST_FIELDS },
     { id: "p7", short: "Our Brands", title: "Our Brands", tag: "Post 7 · Pinned / Cover", fields: POST_FIELDS },
-    { id: "p8", short: "The 44 Card", title: "The 44 Card", tag: "Post 8 · 44 Card", fields: POST_FIELDS },
+    { id: "p8", short: "Loyalty 44 Card", title: "Loyalty 44 Card", tag: "Post 8 · Loyalty Card", fields: POST_FIELDS },
     { id: "p9", short: "From Our Brands", title: "From Our Brands", tag: "Post 9 · Shared from Brands", fields: POST_FIELDS },
     { id: "p10", short: "On Set", title: "On Set", tag: "Post 10 · Shoot BTS", fields: POST_FIELDS },
     { id: "p11", short: "Tear to Reveal", title: "Tear to Reveal", tag: "Post 11 · Carousel · Christmas", fields: POST_FIELDS }
@@ -419,30 +419,40 @@ BUNZO: [العرض]
   },
 
   v7: {
-    concept: `ريل بيعرّف بكارت 44: كارت بتشحنيه بفلوس وبتاخدي عليه نقط، والنقط ساعات بتوصلك لخصومات
-الفكرة الأساسية: لو الخدمة في المكان بـ80 جنيه، تشحني الكارت بـ80 وتفضل معاكي نقط
-تفاصيل الكارت (النقط والخصومات وطريقة الشحن) لسه هتتحدد`,
+    ref: `https://www.instagram.com/reel/Dc8i7B5h0xd/?evlk=MWNkYmo3OTdhNG9lbw==`,
+    concept: `ريل Loyalty 44 Card: كارت بتشحنه من 44، وبتستخدمه في أي براند من براندات 44 (BLANC وBUNZO ولفه وسيخ وواوشي وفي سندوتش)
+اللي بيميزه: أسعار وخصومات لحاملي الكارت بس، غير الأسعار العادية للناس اللي من غير كارت
+مثال: لو الخدمة بـ80 جنيه، تشحن الكارت بـ80 وتفضل معاك نقط
+الريفرنس بيحدد الشكل والحركة، وتفاصيل الخصومات والنقط لسه هتتحدد`,
     script: `لقطة 1
-كارت 44 أسود بإضاءة تركواز في إيد، والكاميرا قريبة منه
+كارت 44 أسود (Loyalty 44 Card) بإضاءة تركواز في إيد، والكاميرا قريبة منه
 
 لقطة 2
-شخص بيدفع بالكارت في براند من براندات 44 (BLANC أو BUNZO أو غيره)
+شحن الكارت من 44 والمبلغ [المبلغ] بيظهر
 
 لقطة 3
-شاشة أو تكست: الشحن [المبلغ] والنقط بتتضاف
+شخص بيستخدم الكارت في براند من براندات 44 وبيدفع بسعر الكارت
+تكست على الشاشة: سعر الكارت [السعر] بدل السعر العادي [السعر العادي]
 
 لقطة 4
-لقطة سريعة لخصم أو هدية بعد ما النقط توصل [الحد]
+لقطات سريعة بتتنقل بين البراندات وكل مرة الكارت بيتمرر:
+BLANC، BUNZO، لفه وسيخ، واوشي، في سندوتش
 
-نص على الشاشة في الآخر: كارت 44، اشحن واكسب نقط
+لقطة 5
+النقط بتتجمع، وتوصل لخصم أو هدية بعد [الحد]
+
+نص على الشاشة في الآخر: Loyalty 44 Card، اشحن وكل براند ليك بسعر أحسن
 لوجو FORTY4`,
-    caption: `كارت 44 وصل 💳
-اشحنه، واكسب نقط على كل استخدام، والنقط توصلك لخصومات
+    caption: `Loyalty 44 Card وصل 💳
+اشحنه من 44، واستخدمه في كل براند عندنا
+أسعار وخصومات لحاملي الكارت بس، غير الأسعار العادية
 [تفاصيل الكارت]
 📍 برج العرب الجديدة الداون تاون
 Your Family's Favorite Chapter`,
-    notes: `الكارت يتصور حقيقي لما يخلص، أو تصميمه يتعمل ويتصور مطبوع
-التفاصيل (نسبة النقط وحدود الخصومات) لسه هتتحدد وبعدها نظبط اللقطة 3 و4
+    notes: `الكارت بيتشحن من 44 وبيشتغل في كل البراندات الخمسة
+اللي هنغيره عن الريفرنس: الكارت بهوية 44 (أسود وتركواز) وبيتحط عليه اسم Loyalty 44 Card، واللقطات بتتنقل بين براندات 44
+تفاصيل الخصومات والنقط والمبلغ لسه هتتحدد، وبعدها نظبط اللقطات 2 و3 و5
+الكارت يتصور حقيقي لما يخلص، أو تصميمه يتعمل ويتصور مطبوع
 المدة من 10 لـ 20 ثانية`
   },
   v8: {
@@ -628,27 +638,27 @@ Your Family's Favorite Chapter`
   },
 
   p8: {
-    brief: `تصميم لكارت 44: كارت أسود وإضاءة تركواز على خلفية سودا، لوجو FORTY4 عليه ورقم الكارت
-فوق: عنوان "كارت 44" بخط رفيع
+    brief: `تصميم لـ Loyalty 44 Card: كارت أسود وإضاءة تركواز على خلفية سودا، لوجو FORTY4 عليه
+فوق: عنوان "Loyalty 44 Card" بخط رفيع
 تحت الكارت 3 نقط قصيرة:
-اشحن الكارت
-اكسب نقط
-خصومات لما تكتر نقطك
-مثال صغير في ركن الصورة: "الخدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط"
+اشحن الكارت من 44
+استخدمه في كل براند عندنا
+أسعار وخصومات لحاملي الكارت بس
+مقارنة صغيرة في ركن الصورة: "السعر العادي [السعر العادي]، بالكارت [سعر الكارت]"
+مثال: "الخدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط"
 لوجوهات البراندات الخمسة صغيرة في الآخر: BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
 التفاصيل لسه هتتحدد، فالأرقام بتتكتب لما تتأكد`,
-    copy: `كارت 44
-اشحن · اكسب نقط · وفّر
+    copy: `Loyalty 44 Card
+اشحن · استخدمه في كل براند · وفّر
 [التفاصيل]`,
-    caption: `كارت 44 💳
-اشحنه، واكسب نقط، والنقط توصلك لخصومات
-خدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط
+    caption: `Loyalty 44 Card 💳
+اشحنه من 44 واستخدمه في كل براند عندنا
+أسعار وخصومات لحاملي الكارت بس، غير الأسعار العادية
 تستخدمه في BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
 [التفاصيل]
 📍 برج العرب الجديدة الداون تاون
 Your Family's Favorite Chapter`
   },
-
   p9: {
     brief: `قالب ثابت للبوستات اللي بتتنزل على 44 من البراندات
 نفس بوست البراند الأصلي، وفي ركن الصورة بادج صغير "From [اسم البراند]" بلوجو البراند
