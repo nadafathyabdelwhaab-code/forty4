@@ -141,8 +141,8 @@ footer { border-top-color: var(--accent); }
 <div class="bar">
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
-      <button id="btnVideos" type="button" aria-pressed="true">Videos · 7</button>
-      <button id="btnPosts" type="button" aria-pressed="false">Posts · 8</button>
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 9</button>
+      <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
     </div>
     <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
   </div>
@@ -177,7 +177,9 @@ var DATA = {
     { id: "v4", short: "Six Chapters", title: "Six Chapters", tag: "Reel 4 · Brands", fields: VIDEO_FIELDS },
     { id: "v5", short: "One Table", title: "One Table", tag: "Reel 5 · Vibes", fields: VIDEO_FIELDS },
     { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS },
-    { id: "v7", short: "The 44 Card", title: "The 44 Card", tag: "Reel 7 · 44 Card", fields: VIDEO_FIELDS }
+    { id: "v7", short: "The 44 Card", title: "The 44 Card", tag: "Reel 7 · 44 Card", fields: VIDEO_FIELDS },
+    { id: "v8", short: "From Our Brands", title: "From Our Brands", tag: "Reel 8 · Shared from Brands", fields: VIDEO_FIELDS },
+    { id: "v9", short: "On Set", title: "On Set", tag: "Reel 9 · Shoot BTS", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", short: "Favorite Chapter", title: "Your Family's Favorite Chapter", tag: "Post 1 · Brand", fields: POST_FIELDS },
@@ -187,7 +189,9 @@ var DATA = {
     { id: "p5", short: "The Offers", title: "The Offers", tag: "Post 5 · Offers", fields: POST_FIELDS },
     { id: "p6", short: "Behind the Lens", title: "Behind the Lens", tag: "Post 6 · Behind the Scenes", fields: POST_FIELDS },
     { id: "p7", short: "Our Brands", title: "Our Brands", tag: "Post 7 · Pinned / Cover", fields: POST_FIELDS },
-    { id: "p8", short: "The 44 Card", title: "The 44 Card", tag: "Post 8 · 44 Card", fields: POST_FIELDS }
+    { id: "p8", short: "The 44 Card", title: "The 44 Card", tag: "Post 8 · 44 Card", fields: POST_FIELDS },
+    { id: "p9", short: "From Our Brands", title: "From Our Brands", tag: "Post 9 · Shared from Brands", fields: POST_FIELDS },
+    { id: "p10", short: "On Set", title: "On Set", tag: "Post 10 · Shoot BTS", fields: POST_FIELDS }
   ]
 };
 
@@ -425,6 +429,47 @@ Your Family's Favorite Chapter`,
 التفاصيل (نسبة النقط وحدود الخصومات) لسه هتتحدد وبعدها نظبط اللقطة 3 و4
 المدة من 10 لـ 20 ثانية`
   },
+  v8: {
+    concept: `سلسلة ريلز بتتنزل على صفحة 44 من اللي نزل على البراندات
+أي ريل ناجح أو مميز على BLANC أو BUNZO أو لفه وسيخ أو واوشي أو في سندوتش ينزل على 44 كمان، من غير ما نصور حاجة جديدة
+القاعدة: الريل بيتنزل على 44 بعد ما ينزل على البراند بيوم أو اتنين، ويتعلم عليه البراند اللي طلع منه`,
+    script: `نفس الريل الأصلي من غير تغيير
+في الأول لقطة قصيرة (ثانية) فيها لوجو براند الريل وكلمة "From" واسم البراند
+في الآخر لوجو FORTY4`,
+    caption: `من [اسم البراند] لكل عيلة 44 🔥
+[وصف الريل بسطر]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `استخدمي ميزة Collab في إنستجرام عشان الريل يظهر على الصفحتين من نفس النشر
+نختار الريلز اللي عملت أحسن نتيجة على كل براند، أو اللي ليها علاقة بالعروض
+مبنختارش أكتر من ريل أو اتنين في الأسبوع عشان صفحة 44 متتحولش لتجميعة من غير هوية`
+  },
+  v9: {
+    concept: `سلسلة كواليس تصوير على صفحة 44: لقطات سريعة من يوم تصوير أي براند، والتجهيز والإضاءة وتظبيط الأكل قبل التصوير
+غير ريل Behind the Lens لأنه لقطة واحدة للإطلاق، وده بيتكرر مع كل يوم تصوير`,
+    script: `لقطة 1
+الفريق بيجهز الإضاءة والكاميرا في مطبخ أو مكان البراند
+
+لقطة 2
+الشيف أو الكاشير بيحضر الصنف قدام الكاميرا
+
+لقطة 3
+لقطة سريعة لتظبيط الأكل (صوص أو بخار أو ترتيب الطبق)
+
+لقطة 4
+مقارنة سريعة: الصورة اللي بتتصور على الشاشة جنب الأكل الحقيقي
+
+نص على الشاشة في الآخر: On set at [اسم البراند]
+لوجو FORTY4`,
+    caption: `كواليس تصوير [اسم البراند] 🎬
+ده اللي بيحصل قبل ما الأكل يوصلك
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `اللقطات بتتجمع من كل يوم تصوير، فنحتفظ بلقطات من الموبايل لكل براند
+لقطات حقيقية من غير تمثيل
+اللقطة من ثانيتين لتلاتة والمونتاج بسيط على موسيقى هادية
+المدة من 10 لـ 20 ثانية`
+  },
   p1: {
     brief: `خلفية سودا بإضاءة سبوت لايت من فوق ودخان خفيف، زي بوست Stay Tuned
 لوجو FORTY4 في النص بتوهج تركواز
@@ -538,6 +583,32 @@ Your Family's Favorite Chapter`
 خدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط
 تستخدمه في BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
 [التفاصيل]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  },
+
+  p9: {
+    brief: `قالب ثابت للبوستات اللي بتتنزل على 44 من البراندات
+نفس بوست البراند الأصلي، وفي ركن الصورة بادج صغير "From [اسم البراند]" بلوجو البراند
+بنفس خلفية 44 السودا ولمسة تركواز حوالين البادج
+مفيش تعديل تاني على البوست الأصلي`,
+    copy: `From [اسم البراند]`,
+    caption: `من [اسم البراند] لكل عيلة 44 🔥
+[وصف البوست بسطر]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  },
+  p10: {
+    brief: `صورة أو كاروسيل من 4 صور من كواليس تصوير براند، حقيقية من الموبايل
+الصورة 1: التجهيز والإضاءة
+الصورة 2: الأكل وهو بيتحضر
+الصورة 3: تظبيط الطبق قبل اللقطة
+الصورة 4: الفريق مع الصورة النهائية
+بنفس هوية 44: إطار أسود ولمسة تركواز ولوجو صغير`,
+    copy: `On Set
+[اسم البراند]`,
+    caption: `كواليس تصوير [اسم البراند] 📸
+ده اللي بيتعمل قبل ما الأكل يوصلك
 📍 برج العرب الجديدة الداون تاون
 Your Family's Favorite Chapter`
   }
