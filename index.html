@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORTY4 Content Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black cinematic page with thin white type like the FORTY4 wordmark and one teal glow accent taken from the "4". Sticky pill nav (Videos / Posts), one card per selected item. */
+:root {
+  --bg: #000000;
+  --fg: #FFFFFF;
+  --muted: #A6A6A6;
+  --line: #3A3A3A;
+  --display: "Jost", "Cairo", Georgia, serif;
+  --body: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Header */
+.top { padding: 64px 24px 40px; }
+.top-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+.brand, .by { align-self: flex-end; }
+.brand img { display: block; width: min(300px, 72vw); height: auto; }
+.by { direction: ltr; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+h1 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.22em; display: inline-block; direction: ltr; }
+
+/* Section switch + nav */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); }
+.bar-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
+.switch, .chips, .field-top { direction: ltr; }
+.switch { display: flex; gap: 10px; }
+.switch button {
+  font: inherit; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  padding: 0 20px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.chip {
+  flex: 0 0 auto; scroll-snap-align: start; cursor: pointer;
+  font: inherit; font-size: 14px; direction: ltr;
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 2px 16px 2px 6px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.chip .n {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--fg); font-size: 12px;
+}
+.chip:hover { background: #1a1a1a; }
+.chip[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.chip[aria-selected="true"] .n { border-color: var(--bg); }
+
+/* Main */
+main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
+.card { border: 1px solid var(--fg); border-radius: 4px; background: var(--bg); overflow: hidden; }
+.card-head { padding: 30px; background: var(--fg); color: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+.tag { align-self: flex-start; direction: ltr; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--bg); padding: 0 14px; border-radius: 999px; }
+.card-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: 0.08em; direction: ltr; text-align: left; }
+.fields { display: grid; }
+.field { padding: 30px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.field:first-child { border-top: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.field h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase; direction: ltr; }
+.copy {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 0 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.copy:hover { background: var(--fg); color: var(--bg); }
+.text { white-space: pre-wrap; margin: 0; max-width: 68ch; }
+.reflink { word-break: break-all; direction: ltr; text-align: left; }
+.refframe { align-self: flex-end; max-width: 100%; border: 1px solid var(--fg); overflow: hidden; line-height: 0; }
+.refimg { display: block; width: auto; height: auto; max-width: 100%; max-height: 680px; }
+@media (max-width: 480px) { .refimg { max-height: 520px; } }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pager button {
+  font: inherit; cursor: pointer; padding: 2px 22px;
+  border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.pager button:hover { background: var(--fg); color: var(--bg); }
+.pager button[disabled] { opacity: 0.3; cursor: default; background: var(--bg); color: var(--fg); }
+
+footer { border-top: 1px solid var(--fg); padding: 24px; text-align: center; color: var(--muted); letter-spacing: 0.08em; }
+footer span { direction: ltr; display: inline-block; color: var(--fg); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .top { padding: 40px 20px 28px; }
+  .card-head, .field { padding: 22px 20px; }
+}
+
+:root { --accent: #7FD6CC; }
+.bar { border-top-color: var(--accent); }
+.card { border-color: var(--accent); border-radius: 0; box-shadow: 0 0 44px rgba(127,214,204,.10); }
+.card-head { background: #0A0F0F; color: var(--fg); border-bottom: 1px solid var(--accent); }
+.tag { border-color: var(--accent); color: var(--accent); }
+.card-head h2, h1 .en { font-weight: 300; }
+h1 .en { color: var(--accent); }
+.field h3 { color: var(--accent); font-weight: 300; }
+.switch button[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
+.chip[aria-selected="true"] .n { border-color: #000; }
+.copy:hover, .pager button:hover { background: var(--accent); color: #000; }
+footer { border-top-color: var(--accent); }
+.brand img { width: min(340px, 78vw); }
+.brand, .by { align-self: flex-end; }
+.by { align-self: flex-end; }
+.slot { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--accent); color: var(--muted); background: #070A0A; font-size: 15px; text-align: center; }
+.slot-img { width: min(360px, 100%); aspect-ratio: 4 / 5; align-self: flex-end; }
+.slot-link { min-height: 56px; padding: 12px 16px; }
+.empty { margin: 0; padding: 40px 0; text-align: center; color: var(--muted); font-size: 18px; }
+.note { max-width: 900px; margin: 18px auto 0; padding: 12px 16px; border: 1px dashed var(--accent); color: var(--muted); font-size: 16px; line-height: 1.7; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="logo.png" alt="FORTY4"></div>
+    <span class="by">by Nada Ayman</span>
+    <h1>كونتنت <span class="en">FORTY4</span></h1>
+  </div>
+</header>
+
+<p class="note">دي أفكار مبدئية: الريفرنس والتفاصيل (الأسعار والعروض والأرقام) لسه هتتضاف، وهنعدل على كل فكرة قبل التنفيذ</p>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="switch" role="group" aria-label="القسم">
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 6</button>
+      <button id="btnPosts" type="button" aria-pressed="false">Posts · 7</button>
+    </div>
+    <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
+  </div>
+</div>
+
+<main>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<footer>Content plan for <span>FORTY4</span> · <span>by Nada Ayman</span></footer>
+
+<script>
+var VIDEO_FIELDS = [
+  ["ref", "Reference", "link"],
+  ["script", "Script", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
+var POST_FIELDS = [
+  ["ref", "Reference image", "image"],
+  ["link", "Carousel Link", "link"],
+  ["brief", "Design Brief", "text"],
+  ["copy", "Creative Copy", "text"],
+  ["caption", "Caption", "text"]
+];
+
+var DATA = {
+  videos: [
+    { id: "v1", short: "The Reveal", title: "The Reveal", tag: "Reel 1 · Brand Story", fields: VIDEO_FIELDS },
+    { id: "v2", short: "Box 44", title: "Box 44", tag: "Reel 2 · Box", fields: VIDEO_FIELDS },
+    { id: "v3", short: "Behind the Lens", title: "Behind the Lens", tag: "Reel 3 · Behind the Scenes", fields: VIDEO_FIELDS },
+    { id: "v4", short: "Six Chapters", title: "Six Chapters", tag: "Reel 4 · Brands", fields: VIDEO_FIELDS },
+    { id: "v5", short: "One Table", title: "One Table", tag: "Reel 5 · Vibes", fields: VIDEO_FIELDS },
+    { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS }
+  ],
+  posts: [
+    { id: "p1", short: "Favorite Chapter", title: "Your Family's Favorite Chapter", tag: "Post 1 · Brand", fields: POST_FIELDS },
+    { id: "p2", short: "Six Chapters", title: "Six Chapters", tag: "Post 2 · Carousel · 7 images", fields: POST_FIELDS },
+    { id: "p3", short: "Box 44", title: "Box 44", tag: "Post 3 · Box", fields: POST_FIELDS },
+    { id: "p4", short: "Everything in One Place", title: "Everything in One Place", tag: "Post 4 · Place", fields: POST_FIELDS },
+    { id: "p5", short: "The Offers", title: "The Offers", tag: "Post 5 · Offers", fields: POST_FIELDS },
+    { id: "p6", short: "Behind the Lens", title: "Behind the Lens", tag: "Post 6 · Behind the Scenes", fields: POST_FIELDS },
+    { id: "p7", short: "Our Brands", title: "Our Brands", tag: "Post 7 · Pinned / Cover", fields: POST_FIELDS }
+  ]
+};
+
+var VALUES = {
+  v1: {
+    script: `لقطة 1
+ضلمة وسبوت لايت من فوق، وشكل مغطى بقماش رمادي في النص زي بوست Stay Tuned
+نص على الشاشة: A NEW DESTINATION IS COMING TO BORG EL ARAB
+
+لقطة 2
+القماش يتشال ببطء ويظهر لوجو FORTY4 بإضاءة تركواز
+
+لقطة 3
+لقطات سريعة للمكان بالليل: المدخل والإضاءة والترابيزات
+
+لقطة 4
+لوجوهات البراندات الخمسة تظهر واحد ورا التاني: BLANC و BUNZO ولفه وسيخ وواوشي وفي سندوتش
+
+نص على الشاشة في الآخر: Your Family's Favorite Chapter
+لوجو FORTY4`,
+    caption: `الوجهة الجديدة وصلت 👀
+FORTY4
+خمس براندات في مكان واحد، وكل اللي تحتاجه هتلاقيه عندنا
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `نفس شكل بوست Stay Tuned اللي نزل قبل كده، عشان الناس تربط إن ده الكشف اللي كان جاي
+الإضاءة سينمائية: ضلمة وسبوت لايت ولمسات تركواز زي هوية 44
+القماش حقيقي والكشف بيتصور في لقطة واحدة متصلة
+الصوت: موسيقى سينمائية هادية بتتصاعد مع الكشف
+المدة من 15 لـ 25 ثانية`
+  },
+  v2: {
+    script: `لقطة 1
+بوكس أسود مقفول عليه رقم 44 بإضاءة تركواز
+
+لقطة 2
+إيد تفتح البوكس ببطء والبخار يطلع منه
+
+لقطة 3
+الأكل يظهر صنف ورا صنف، وكل صنف عليه لوجو براند:
+BLANC [الصنف]
+BUNZO [الصنف]
+لفه وسيخ [الصنف]
+واوشي [الصنف]
+في سندوتش [الصنف]
+
+لقطة 4
+لقطة من فوق على البوكس كامل
+
+لقطة 5
+إيد تاخد قطعة وتقرب من الكاميرا
+
+نص على الشاشة: من كل براند حاجة
+لوجو FORTY4`,
+    caption: `Box 44 📦
+من كل براند حاجة في بوكس واحد
+[الأصناف] بـ [السعر]
+📞 [الرقم]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `الأصناف اللي في البوكس لازم تكون من المنيو الحقيقي لكل براند
+كل صنف عليه لوجو براندو وتغليفه
+البخار والأكل السخن هما اللي بيبيعوا، فتتصور اللقطة الأخيرة والأكل لسه سخن
+الإضاءة داكنة بلمسات تركواز، مفيش إضاءة سينمائية مبالغ فيها
+المدة من 15 لـ 20 ثانية`
+  },
+  v3: {
+    script: `الفيديو من غير حوار
+
+لقطة 1
+الكاميرا بتتحضر في مطبخ BLANC
+
+لقطة 2
+مطبخ BUNZO: الشيف بيحضر البرجر والمصور قريب منه
+
+لقطة 3
+مطبخ لفه وسيخ: السيخ على النار واللفة بتتلف
+
+لقطة 4
+مطبخ واوشي وفي سندوتش: الحواوشي طالعة من الفرن والساندوتش بيتقفل
+
+لقطة 5
+الفريق كله مع بعض: المصور والشيفات والجارسونات بيضحكوا
+
+نص على الشاشة: ورا الكاميرا في FORTY4
+لوجو FORTY4`,
+    caption: `ورا الكاميرا في FORTY4 🎬
+خمس براندات وفريق واحد وشغل بنحبه
+شوفوا إزاي بنحضر كل حاجة قبل ما توصلكم
+📍 برج العرب الجديدة الداون تاون`,
+    notes: `الفيديو بيتصور خلال تصوير كل براند، فتجمعي لقطات الكواليس من كل يوم تصوير
+لقطات حقيقية من غير تمثيل، والفريق يتصرف بشكل طبيعي
+اللقطات سريعة وكل لقطة من ثانيتين لتلاتة، والمونتاج على إيقاع الموسيقى
+الصوت: موسيقى خفيفة وأصوات المطابخ الحقيقية
+المدة من 20 لـ 30 ثانية`
+  },
+  v4: {
+    script: `نص على الشاشة في الأول: الفصول الستة
+
+الفصل 1: BLANC
+لقطة سريعة لبيتزا وشرب ولعب
+
+الفصل 2: BUNZO
+لقطة للبرجر وهو بيتقطع
+
+الفصل 3: لفه وسيخ
+لقطة للسيخ على النار واللفة والصوص
+
+الفصل 4: واوشي
+لقطة لحواوشي مقطوعة من النص والبخار
+
+الفصل 5: في سندوتش
+لقطة لساندوتش مقرمش
+
+الفصل 6: FORTY4
+لقطة للمكان من جوه بإضاءة تركواز ولوجو 44
+
+نص على الشاشة في الآخر: اختار فصلك
+لوجو FORTY4`,
+    caption: `ستة فصول، وكلهم في مكان واحد 📖
+اختار فصلك المفضل وقولنا في الكومنتات 👇
+BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `كل فصل لقطة واحدة قوية من ثانية ونص لتلاتة
+الانتقال بين الفصول على إيقاع الموسيقى
+كل لقطة من المنيو الحقيقي لكل براند
+نستخدم اللقطات اللي هتتصور في خطة كل براند لو مناسبة
+المدة من 15 لـ 25 ثانية`
+  },
+  v5: {
+    script: `لقطة 1
+عيلة أو أصحاب داخلين المكان في الليل
+
+لقطة 2
+كل واحد بيروح لبراند: واحد على البرجر وواحدة على السيخ وواحد على الحواوشي وواحدة على البيتزا
+
+لقطة 3
+لقطة سريعة على أجواء المكان: الإضاءة والناس والترابيزات
+
+لقطة 4
+كلهم راجعين لترابيزة واحدة وبيحطوا أكلهم جنب بعض
+
+لقطة 5
+لقطة أخيرة على الترابيزة والأكل المتنوع
+
+نص على الشاشة: كل واحد يطلب اللي يحبه… والقعدة واحدة
+لوجو FORTY4`,
+    caption: `مش لازم تتفقوا على نفس الأكل
+المهم تتفقوا على المكان 😅
+في FORTY4 كل واحد يطلب اللي يحبه، والقعدة واحدة
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `ناس حقيقيين في المكان الفعلي، من غير تمثيل مبالغ فيه
+الإضاءة الليلية الطبيعية للمكان مع لمسات تركواز
+اللقطة الأخيرة على الترابيزة هي اللي بتوضح الفكرة، فتطول ثانيتين
+المدة من 15 لـ 25 ثانية`
+  },
+  v6: {
+    script: `نص على الشاشة في الأول: عروض FORTY4
+
+لقطة 1
+BLANC: [العرض]
+لقطة قريبة على الأكل أو المشروب وعليه السعر
+
+لقطة 2
+BUNZO: [العرض]
+
+لقطة 3
+لفه وسيخ: [العرض]
+
+لقطة 4
+واوشي: [العرض]
+
+لقطة 5
+في سندوتش: [العرض]
+
+نص على الشاشة في الآخر: العروض لحد [اليوم]
+لوجو FORTY4`,
+    caption: `عروض FORTY4 وصلت 🔥
+خمس براندات وكل واحد عنده عرضه
+[التفاصيل]
+العروض لحد [اليوم]
+📞 [الرقم]
+📍 برج العرب الجديدة الداون تاون`,
+    notes: `العروض تتكتب بالسعر أو نسبة الخصم بشكل واضح على الشاشة
+كل لقطة من ثانيتين، والأكل سخن وبيطلع بخار
+الأصناف من المنيو الحقيقي لكل براند
+المدة من 15 لـ 20 ثانية`
+  },
+
+  p1: {
+    brief: `خلفية سودا بإضاءة سبوت لايت من فوق ودخان خفيف، زي بوست Stay Tuned
+لوجو FORTY4 في النص بتوهج تركواز
+تحته الجملة: Your Family's Favorite Chapter`,
+    copy: `Your Family's Favorite Chapter`,
+    caption: `الوجهة الجديدة هنا ✨
+FORTY4… مكان واحد وكل اللي تحتاجه
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  },
+  p2: {
+    brief: `كاروسيل من 7 صور بنفس الستايل: خلفية سودا ولمسات تركواز
+الصورة 1: الغلاف، لوجو FORTY4 وعنوان "الستة فصول"
+الصور 2 لـ 6: كل صورة لبراند، فيها صورة طبق حقيقي من المنيو ولوجو البراند`,
+    copy: `الصورة 1: الستة فصول
+الصورة 2: BLANC
+الصورة 3: BUNZO
+الصورة 4: لفه وسيخ
+الصورة 5: واوشي
+الصورة 6: في سندوتش
+الصورة 7: FORTY4
+وتحت كل براند جملة قصيرة عن اللي بيقدمه`,
+    caption: `ستة فصول، ومكان واحد 📖
+اسحب وتعرف على كل فصل
+وقولنا فصلك المفضل إيه في الكومنتات 👇
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  },
+  p3: {
+    brief: `صورة حقيقية من فوق لبوكس 44 مفتوح فيه الأصناف من كل براند
+خلفية سودا وإضاءة تركواز على حافة البوكس
+بادج دائري عليه السعر في ركن الصورة`,
+    copy: `Box 44
+من كل براند حاجة`,
+    caption: `Box 44 📦
+من كل براند حاجة في بوكس واحد
+[الأصناف] بـ [السعر]
+📞 [الرقم]
+📍 برج العرب الجديدة الداون تاون`
+  },
+  p4: {
+    brief: `شبكة من 5 مربعات: كل مربع صورة طبق حقيقي من براند ولوجوه
+في النص لوجو FORTY4
+خلفية سودا وخطوط تركواز رفيعة بين المربعات`,
+    copy: `كل اللي تحتاجه في مكان واحد`,
+    caption: `أكل، ولمة، ومشاريب، ولعب، وأجواء
+كل اللي تحتاجه في مكان واحد 🔥
+BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  },
+  p5: {
+    brief: `خلفية سودا وعنوان "عروض FORTY4" في الأعلى
+خمس سطور، كل سطر لبراند ولوجوه وعرضه، والأسعار في بادجات تركواز مضيئة`,
+    copy: `عروض FORTY4
+BLANC: [العرض]
+BUNZO: [العرض]
+لفه وسيخ: [العرض]
+واوشي: [العرض]
+في سندوتش: [العرض]
+لحد [اليوم]`,
+    caption: `العروض وصلت 🔥
+خمس براندات وكل واحد عنده عرضه
+اختار عرضك وتعالى
+العروض لحد [اليوم]
+📞 [الرقم]
+📍 برج العرب الجديدة الداون تاون`
+  },
+  p6: {
+    brief: `صورة حقيقية من كواليس التصوير: كاميرا وإضاءة وشيف بيحضر طبق
+جرين خفيف وإضاءة تركواز
+لوجو FORTY4 في ركن الصورة`,
+    copy: `ورا الكاميرا`,
+    caption: `ورا الكاميرا في FORTY4 🎬
+كل طبق بيتحضر بحب قبل ما يوصلكم
+📍 برج العرب الجديدة الداون تاون`
+  },
+
+  p7: {
+    ref: "refs/p7.jpg",
+    brief: `تصميم "Our Brands" على شكل صفحة الشركاء في الريفرنس: لوجوهات البراندات بس على خلفية واحدة نظيفة، من غير صور أكل.
+الخلفية سودا بدل الأبيض عشان تمشي مع هوية FORTY4، واللوجوهات بيضا أو بألوانها الأصلية بحجم متقارب ومسافات متساوية بينها.
+فوق: عنوان "Our Brands" بخط رفيع وخط تركواز رفيع تحته، ومن غير لوجو FORTY4 لأن الصفحة نفسها هي 44.
+اللوجوهات الخمسة بس: BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+الترتيب: 2 في الصف الأول و3 في الصف التاني، زي ترتيب الريفرنس.
+
+الاستخدام: بوست متثبت (Pinned) في أول البروفايل، أو نفس التصميم كفر (Cover) للهايلايت أو للصفحة.`,
+    copy: `OUR BRANDS`,
+    caption: `كل براند حكاية، وكلهم في مكان واحد 🔥
+BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  }
+
+};
+
+var chipsEl = document.getElementById("chips");
+var viewEl = document.getElementById("view");
+var btnV = document.getElementById("btnVideos"), btnP = document.getElementById("btnPosts");
+var section = "videos";
+var current = 0;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function buildChips() {
+  chipsEl.textContent = "";
+  DATA[section].forEach(function (it, i) {
+    var b = el("button", "chip");
+    b.type = "button";
+    b.id = "chip-" + it.id;
+    b.setAttribute("role", "tab");
+    b.appendChild(el("span", "n", String(i + 1)));
+    b.appendChild(el("span", "", it.short));
+    b.addEventListener("click", function () { select(section, i, true); });
+    chipsEl.appendChild(b);
+  });
+}
+
+function safeUrl(u) { return /^([A-Za-z0-9_\-\/\.]+\.(png|jpe?g|webp|gif)|data:image\/)/i.test(u); }
+
+function field(def, value) {
+  var label = def[1], kind = def[2];
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", label));
+  if (kind === "text") {
+    var c = el("button", "copy", "نسخ");
+    c.type = "button";
+    c.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(value).then(function () { c.textContent = "اتنسخ ✓"; setTimeout(function () { c.textContent = "نسخ"; }, 1500); }, function () { c.textContent = "حدد وانسخ يدوي"; });
+      } catch (e) { c.textContent = "حدد وانسخ يدوي"; }
+    });
+    top.appendChild(c);
+  }
+  f.appendChild(top);
+  if (kind === "link") {
+    if (/^https?:\/\//i.test(value)) {
+      var a = el("a", "reflink", value);
+      a.href = value; a.target = "_blank"; a.rel = "noopener noreferrer";
+      f.appendChild(a);
+    } else {
+      f.appendChild(el("span", "reflink", value));
+    }
+  } else if (kind === "image") {
+    if (safeUrl(value)) {
+      var frame = el("div", "refframe");
+      var im = el("img", "refimg");
+      im.src = value; im.alt = "Reference";
+      frame.appendChild(im);
+      f.appendChild(frame);
+    } else {
+      f.appendChild(el("p", "text", value));
+    }
+  } else {
+    f.appendChild(el("p", "text", value));
+  }
+  return f;
+}
+
+function placeholder(def) {
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", def[1]));
+  f.appendChild(top);
+  f.appendChild(el("div", def[2] === "image" ? "slot slot-img" : "slot slot-link", def[2] === "image" ? "مكان صورة الريفرنس" : "مكان لينك الريفرنس"));
+  return f;
+}
+
+function render() {
+  var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
+  viewEl.textContent = "";
+  var card = el("article", "card");
+  var head = el("div", "card-head");
+  head.appendChild(el("span", "tag", it.tag));
+  head.appendChild(el("h2", "", it.title));
+  card.appendChild(head);
+  var fs = el("div", "fields");
+  it.fields.forEach(function (def) {
+    var v = vals[def[0]];
+    if (v) fs.appendChild(field(def, v));
+    else if (def[0] === "ref" || (def[0] === "link" && it.id === "p2")) fs.appendChild(placeholder(def));
+  });
+  if (!fs.childNodes.length) fs.appendChild(el("p", "empty", "المحتوى هيتضاف هنا قريب"));
+  card.appendChild(fs);
+  viewEl.appendChild(card);
+
+  var pager = el("div", "pager");
+  var next = el("button", "", "التالي ←");
+  var prev = el("button", "", "→ السابق");
+  next.type = "button"; prev.type = "button";
+  prev.disabled = current === 0;
+  next.disabled = current === list.length - 1;
+  prev.addEventListener("click", function () { select(section, current - 1, true); });
+  next.addEventListener("click", function () { select(section, current + 1, true); });
+  pager.appendChild(prev);
+  pager.appendChild(next);
+  viewEl.appendChild(pager);
+}
+
+function select(sec, i, scrollUp) {
+  if (sec !== section) { section = sec; buildChips(); }
+  var list = DATA[section];
+  current = Math.max(0, Math.min(list.length - 1, i));
+  btnV.setAttribute("aria-pressed", section === "videos" ? "true" : "false");
+  btnP.setAttribute("aria-pressed", section === "posts" ? "true" : "false");
+  list.forEach(function (it, k) {
+    var b = document.getElementById("chip-" + it.id);
+    b.setAttribute("aria-selected", k === current ? "true" : "false");
+    if (k === current) { try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+  });
+  render();
+  try { history.replaceState(null, "", "#" + list[current].id); } catch (e) {}
+  if (scrollUp) { try { window.scrollTo({ top: 0 }); } catch (e) {} }
+}
+
+function fromHash() {
+  var h = (location.hash || "").replace("#", "");
+  var secs = ["videos", "posts"];
+  for (var s = 0; s < secs.length; s++) {
+    for (var i = 0; i < DATA[secs[s]].length; i++) if (DATA[secs[s]][i].id === h) return [secs[s], i];
+  }
+  return ["videos", 0];
+}
+
+btnV.addEventListener("click", function () { select("videos", 0, false); });
+btnP.addEventListener("click", function () { select("posts", 0, false); });
+window.addEventListener("hashchange", function () { var p = fromHash(); select(p[0], p[1], false); });
+
+buildChips();
+var start = fromHash();
+if (start[0] !== section) { section = start[0]; buildChips(); }
+select(start[0], start[1], false);
+</script>
+</body>
+</html>
