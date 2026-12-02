@@ -141,7 +141,7 @@ footer { border-top-color: var(--accent); }
 <div class="bar">
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
-      <button id="btnVideos" type="button" aria-pressed="true">Videos · 9</button>
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 10</button>
       <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
     </div>
     <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
@@ -179,7 +179,8 @@ var DATA = {
     { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS },
     { id: "v7", short: "The 44 Card", title: "The 44 Card", tag: "Reel 7 · 44 Card", fields: VIDEO_FIELDS },
     { id: "v8", short: "From Our Brands", title: "From Our Brands", tag: "Reel 8 · Shared from Brands", fields: VIDEO_FIELDS },
-    { id: "v9", short: "On Set", title: "On Set", tag: "Reel 9 · Shoot BTS", fields: VIDEO_FIELDS }
+    { id: "v9", short: "On Set", title: "On Set", tag: "Reel 9 · Shoot BTS", fields: VIDEO_FIELDS },
+    { id: "v10", short: "24 Hours at 44", title: "24 Hours at 44", tag: "Reel 10 · Cinematic", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", short: "Favorite Chapter", title: "Your Family's Favorite Chapter", tag: "Post 1 · Brand", fields: POST_FIELDS },
@@ -484,6 +485,51 @@ Your Family's Favorite Chapter`,
 لقطات حقيقية من غير تمثيل
 اللقطة من ثانيتين لتلاتة والمونتاج بسيط على موسيقى هادية
 المدة من 10 لـ 20 ثانية`
+  },
+  v10: {
+    ref: `https://www.instagram.com/reel/DL8G9NvSlEs/?gwpx=NnAzODdlZmR2N3l5`,
+    concept: `فيديو سينمائي طويل اسمه "24 Hours at 44": يوم كامل في المكان من الصبح لبالليل، وبيوري إن 44 معاهم تحت أي مود وأي ظرف
+بيجمع فكرتين: اختلاف الأجواء على مدار اليوم (صبح، نهار، مغرب، ليل)، وحكايات ناس حقيقية جوه المكان (صلح، خناق، صحاب، عيد ميلاد، حزن، خطوبة)
+من غير حوار، الصورة والموسيقى هما اللي بيحكوا، والتكست في الآخر بس`,
+    script: `نص على الشاشة في الأول: 24 HOURS AT 44
+
+الصبح (6 لـ 10)
+المكان بيفتح: الشمس داخلة من الشبابيك والقهوة والمخبوزات بتتحضر
+حبيبين بيفطروا مع بعض وبيضحكوا
+
+الظهر والنهار (12 لـ 4)
+زحمة الغدا: صحاب قاعدين وحوالين الترابيزة أكل من كل براند
+واحد قاعد لوحده بيشتغل على اللابتوب وبياكل بهدوء
+
+العصر والمغرب (4 لـ 7)
+عيلة بتحتفل بعيد ميلاد وشمعة وتورتة
+اتنين متخانقين على ترابيزة، كل واحد بيبص في اتجاه، والجو تقيل
+
+الليل (7 لـ 11)
+نفس الاتنين بيتصالحوا ويضحكوا، والأكل بينهم
+واحد بيتقدم لخطيبته أو صاحبته ومعاه خاتم، والمكان كله مبسوط
+صحاب بيلعبوا ويضحكوا بصوت عالي
+
+آخر الليل
+واحدة قاعدة لوحدها حزينة، والجرسون بيحط قدامها مشروب ويطبطب عليها بابتسامة هادية
+المكان بيقفل والنور بيتطفي واحدة واحدة
+
+نص على الشاشة في الآخر: تحت أي مود، تحت أي ظرف، 44 معاك
+Your Family's Favorite Chapter
+لوجو FORTY4`,
+    caption: `24 ساعة في 44 ⏳
+صبح ونهار ومغرب وليل، وفرح وزعل وصلح وخناق وخطوبة وعيد ميلاد
+تحت أي مود، تحت أي ظرف، 44 معاك
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `ده فيديو طويل وسينمائي، فبيتصور على أكتر من يوم أو في أوقات مختلفة عشان الإضاءة تختلف
+كل مشهد من 3 لـ 5 ثواني، والانتقال بين الأوقات بتغيير الإضاءة والصوت
+المشاهد (صلح، خناق، حزن، خطوبة، عيد ميلاد) بتتمثل بناس بتتجهز مسبقًا من الأصدقاء أو الفريق أو ممثلين، ومش لازم زباين حقيقيين، وأي زبون ظاهر لازم يوافق
+مشهد الزعل يتعمل بهدوء وبأدب، من غير مبالغة
+الإضاءة بتتغير من دافئة وفاتحة الصبح لتركواز وداكنة بالليل زي هوية 44
+الأكل في كل مشهد من براندات 44
+الصوت: موسيقى سينمائية بتتصاعد مع اليوم، وأصوات المكان الحقيقية
+المدة من 60 لـ 90 ثانية`
   },
   p1: {
     brief: `خلفية سودا بإضاءة سبوت لايت من فوق ودخان خفيف، زي بوست Stay Tuned
