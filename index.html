@@ -141,7 +141,7 @@ footer { border-top-color: var(--accent); }
 <div class="bar">
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
-      <button id="btnVideos" type="button" aria-pressed="true">Videos · 10</button>
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 8</button>
       <button id="btnPosts" type="button" aria-pressed="false">Posts · 11</button>
     </div>
     <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
@@ -176,11 +176,9 @@ var DATA = {
     { id: "v3", short: "Behind the Lens", title: "Behind the Lens", tag: "Reel 3 · Behind the Scenes", fields: VIDEO_FIELDS },
     { id: "v4", short: "Six Chapters", title: "Six Chapters", tag: "Reel 4 · Brands", fields: VIDEO_FIELDS },
     { id: "v5", short: "One Table", title: "One Table", tag: "Reel 5 · Vibes", fields: VIDEO_FIELDS },
-    { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS },
-    { id: "v7", short: "Loyalty 44 Card", title: "Loyalty 44 Card", tag: "Reel 7 · Loyalty Card", fields: VIDEO_FIELDS },
-    { id: "v8", short: "From Our Brands", title: "From Our Brands", tag: "Reel 8 · Shared from Brands", fields: VIDEO_FIELDS },
-    { id: "v9", short: "On Set", title: "On Set", tag: "Reel 9 · Shoot BTS", fields: VIDEO_FIELDS },
-    { id: "v10", short: "24 Hours at 44", title: "24 Hours at 44", tag: "Reel 10 · Cinematic", fields: VIDEO_FIELDS }
+    { id: "v6", short: "Loyalty 44 Card", title: "Loyalty 44 Card", tag: "Reel 6 · Loyalty Card", fields: VIDEO_FIELDS },
+    { id: "v7", short: "On Set", title: "On Set", tag: "Reel 7 · Shoot BTS", fields: VIDEO_FIELDS },
+    { id: "v8", short: "24 Hours at 44", title: "24 Hours at 44", tag: "Reel 8 · Cinematic", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", short: "Favorite Chapter", title: "Your Family's Favorite Chapter", tag: "Post 1 · Brand", fields: POST_FIELDS },
@@ -386,39 +384,6 @@ Your Family's Favorite Chapter`,
 المدة من 15 لـ 25 ثانية`
   },
   v6: {
-    script: `نص على الشاشة في الأول: عروض FORTY4
-
-لقطة 1
-BLANC: [العرض]
-لقطة قريبة على الأكل أو المشروب وعليه السعر
-
-لقطة 2
-BUNZO: [العرض]
-
-لقطة 3
-لفه وسيخ: [العرض]
-
-لقطة 4
-واوشي: [العرض]
-
-لقطة 5
-في سندوتش: [العرض]
-
-نص على الشاشة في الآخر: العروض لحد [اليوم]
-لوجو FORTY4`,
-    caption: `عروض FORTY4 وصلت 🔥
-خمس براندات وكل واحد عنده عرضه
-[التفاصيل]
-العروض لحد [اليوم]
-📞 [الرقم]
-📍 برج العرب الجديدة الداون تاون`,
-    notes: `العروض تتكتب بالسعر أو نسبة الخصم بشكل واضح على الشاشة
-كل لقطة من ثانيتين، والأكل سخن وبيطلع بخار
-الأصناف من المنيو الحقيقي لكل براند
-المدة من 15 لـ 20 ثانية`
-  },
-
-  v7: {
     ref: `https://www.instagram.com/reel/Dc8i7B5h0xd/?evlk=MWNkYmo3OTdhNG9lbw==`,
     concept: `ريل Loyalty 44 Card: كارت بتشحنه من 44، وبتستخدمه في أي براند من براندات 44 (BLANC وBUNZO ولفه وسيخ وواوشي وفي سندوتش)
 اللي بيميزه: أسعار وخصومات لحاملي الكارت بس، غير الأسعار العادية للناس اللي من غير كارت
@@ -455,22 +420,7 @@ Your Family's Favorite Chapter`,
 الكارت يتصور حقيقي لما يخلص، أو تصميمه يتعمل ويتصور مطبوع
 المدة من 10 لـ 20 ثانية`
   },
-  v8: {
-    concept: `سلسلة ريلز بتتنزل على صفحة 44 من اللي نزل على البراندات
-أي ريل ناجح أو مميز على BLANC أو BUNZO أو لفه وسيخ أو واوشي أو في سندوتش ينزل على 44 كمان، من غير ما نصور حاجة جديدة
-القاعدة: الريل بيتنزل على 44 بعد ما ينزل على البراند بيوم أو اتنين، ويتعلم عليه البراند اللي طلع منه`,
-    script: `نفس الريل الأصلي من غير تغيير
-في الأول لقطة قصيرة (ثانية) فيها لوجو براند الريل وكلمة "From" واسم البراند
-في الآخر لوجو FORTY4`,
-    caption: `من [اسم البراند] لكل عيلة 44 🔥
-[وصف الريل بسطر]
-📍 برج العرب الجديدة الداون تاون
-Your Family's Favorite Chapter`,
-    notes: `استخدمي ميزة Collab في إنستجرام عشان الريل يظهر على الصفحتين من نفس النشر
-نختار الريلز اللي عملت أحسن نتيجة على كل براند، أو اللي ليها علاقة بالعروض
-مبنختارش أكتر من ريل أو اتنين في الأسبوع عشان صفحة 44 متتحولش لتجميعة من غير هوية`
-  },
-  v9: {
+  v7: {
     ref: `https://www.instagram.com/reel/DX8prCJOe6V/?hvrq=Z256cmoxM2Y3ZXhp`,
     concept: `سلسلة كواليس تصوير على صفحة 44: لقطات سريعة من يوم تصوير أي براند، والتجهيز والإضاءة وتظبيط الأكل قبل التصوير
 غير ريل Behind the Lens لأنه لقطة واحدة للإطلاق، وده بيتكرر مع كل يوم تصوير`,
@@ -497,7 +447,7 @@ Your Family's Favorite Chapter`,
 اللقطة من ثانيتين لتلاتة والمونتاج بسيط على موسيقى هادية
 المدة من 10 لـ 20 ثانية`
   },
-  v10: {
+  v8: {
     ref: `https://www.instagram.com/reel/DL8G9NvSlEs/?gwpx=NnAzODdlZmR2N3l5`,
     concept: `فيديو سينمائي طويل اسمه "24 Hours at 44": يوم كامل في المكان من الصبح لبالليل، وبيوري إن 44 معاهم تحت أي مود وأي ظرف
 بيجمع فكرتين: اختلاف الأجواء على مدار اليوم (صبح، نهار، مغرب، ليل)، وحكايات ناس حقيقية جوه المكان (صلح، خناق، صحاب، عيد ميلاد، حزن، خطوبة)
