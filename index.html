@@ -141,8 +141,8 @@ footer { border-top-color: var(--accent); }
 <div class="bar">
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
-      <button id="btnVideos" type="button" aria-pressed="true">Videos · 6</button>
-      <button id="btnPosts" type="button" aria-pressed="false">Posts · 7</button>
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 7</button>
+      <button id="btnPosts" type="button" aria-pressed="false">Posts · 8</button>
     </div>
     <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
   </div>
@@ -176,7 +176,8 @@ var DATA = {
     { id: "v3", short: "Behind the Lens", title: "Behind the Lens", tag: "Reel 3 · Behind the Scenes", fields: VIDEO_FIELDS },
     { id: "v4", short: "Six Chapters", title: "Six Chapters", tag: "Reel 4 · Brands", fields: VIDEO_FIELDS },
     { id: "v5", short: "One Table", title: "One Table", tag: "Reel 5 · Vibes", fields: VIDEO_FIELDS },
-    { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS }
+    { id: "v6", short: "The Offers", title: "The Offers", tag: "Reel 6 · Offers", fields: VIDEO_FIELDS },
+    { id: "v7", short: "The 44 Card", title: "The 44 Card", tag: "Reel 7 · 44 Card", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", short: "Favorite Chapter", title: "Your Family's Favorite Chapter", tag: "Post 1 · Brand", fields: POST_FIELDS },
@@ -185,7 +186,8 @@ var DATA = {
     { id: "p4", short: "Everything in One Place", title: "Everything in One Place", tag: "Post 4 · Place", fields: POST_FIELDS },
     { id: "p5", short: "The Offers", title: "The Offers", tag: "Post 5 · Offers", fields: POST_FIELDS },
     { id: "p6", short: "Behind the Lens", title: "Behind the Lens", tag: "Post 6 · Behind the Scenes", fields: POST_FIELDS },
-    { id: "p7", short: "Our Brands", title: "Our Brands", tag: "Post 7 · Pinned / Cover", fields: POST_FIELDS }
+    { id: "p7", short: "Our Brands", title: "Our Brands", tag: "Post 7 · Pinned / Cover", fields: POST_FIELDS },
+    { id: "p8", short: "The 44 Card", title: "The 44 Card", tag: "Post 8 · 44 Card", fields: POST_FIELDS }
   ]
 };
 
@@ -377,6 +379,33 @@ BUNZO: [العرض]
 المدة من 15 لـ 20 ثانية`
   },
 
+  v7: {
+    concept: `ريل بيعرّف بكارت 44: كارت بتشحنيه بفلوس وبتاخدي عليه نقط، والنقط ساعات بتوصلك لخصومات
+الفكرة الأساسية: لو الخدمة في المكان بـ80 جنيه، تشحني الكارت بـ80 وتفضل معاكي نقط
+تفاصيل الكارت (النقط والخصومات وطريقة الشحن) لسه هتتحدد`,
+    script: `لقطة 1
+كارت 44 أسود بإضاءة تركواز في إيد، والكاميرا قريبة منه
+
+لقطة 2
+شخص بيدفع بالكارت في براند من براندات 44 (BLANC أو BUNZO أو غيره)
+
+لقطة 3
+شاشة أو تكست: الشحن [المبلغ] والنقط بتتضاف
+
+لقطة 4
+لقطة سريعة لخصم أو هدية بعد ما النقط توصل [الحد]
+
+نص على الشاشة في الآخر: كارت 44، اشحن واكسب نقط
+لوجو FORTY4`,
+    caption: `كارت 44 وصل 💳
+اشحنه، واكسب نقط على كل استخدام، والنقط توصلك لخصومات
+[تفاصيل الكارت]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`,
+    notes: `الكارت يتصور حقيقي لما يخلص، أو تصميمه يتعمل ويتصور مطبوع
+التفاصيل (نسبة النقط وحدود الخصومات) لسه هتتحدد وبعدها نظبط اللقطة 3 و4
+المدة من 10 لـ 20 ثانية`
+  },
   p1: {
     brief: `خلفية سودا بإضاءة سبوت لايت من فوق ودخان خفيف، زي بوست Stay Tuned
 لوجو FORTY4 في النص بتوهج تركواز
@@ -469,8 +498,29 @@ BUNZO: [العرض]
 BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
 📍 برج العرب الجديدة الداون تاون
 Your Family's Favorite Chapter`
-  }
+  },
 
+  p8: {
+    brief: `تصميم لكارت 44: كارت أسود وإضاءة تركواز على خلفية سودا، لوجو FORTY4 عليه ورقم الكارت
+فوق: عنوان "كارت 44" بخط رفيع
+تحت الكارت 3 نقط قصيرة:
+اشحن الكارت
+اكسب نقط
+خصومات لما تكتر نقطك
+مثال صغير في ركن الصورة: "الخدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط"
+لوجوهات البراندات الخمسة صغيرة في الآخر: BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+التفاصيل لسه هتتحدد، فالأرقام بتتكتب لما تتأكد`,
+    copy: `كارت 44
+اشحن · اكسب نقط · وفّر
+[التفاصيل]`,
+    caption: `كارت 44 💳
+اشحنه، واكسب نقط، والنقط توصلك لخصومات
+خدمة بـ80 جنيه؟ اشحن بـ80 وتفضل معاك نقط
+تستخدمه في BLANC · BUNZO · لفه وسيخ · واوشي · في سندوتش
+[التفاصيل]
+📍 برج العرب الجديدة الداون تاون
+Your Family's Favorite Chapter`
+  }
 };
 
 var chipsEl = document.getElementById("chips");
